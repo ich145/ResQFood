@@ -48,7 +48,8 @@ class HomeFragment : Fragment() {
                 15000,
                 25000,
                 5,
-                ""
+                "",
+                "Jl. 1Raya Kalirungkut, Surabaya"
             ),
 
             Food(
@@ -58,7 +59,8 @@ class HomeFragment : Fragment() {
                 18000,
                 30000,
                 3,
-                ""
+                "",
+                "Jl. 2Raya Kalirungkut, Surabaya"
             ),
 
             Food(
@@ -68,11 +70,12 @@ class HomeFragment : Fragment() {
                 12000,
                 20000,
                 4,
-                ""
+                "",
+                "Jl. 3Raya Kalirungkut, Surabaya"
             )
         )
 
-        val foodAdapter = FoodAdapter(foodList)
+        val foodAdapter = FoodAdapter(foodList, requireActivity())
 
         recyclerFood.layoutManager = LinearLayoutManager(requireContext())
 

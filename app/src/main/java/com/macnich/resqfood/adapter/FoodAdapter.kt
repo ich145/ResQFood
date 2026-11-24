@@ -1,19 +1,24 @@
+
 package com.macnich.resqfood.adapter
 
+import android.app.Activity
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.macnich.resqfood.activity.FoodDetailActivity
 import com.macnich.resqfood.databinding.ItemFoodBinding
 import com.macnich.resqfood.model.Food
 
-class FoodAdapter(val foodList: ArrayList<Food>) :
-    RecyclerView.Adapter<FoodAdapter.FoodViewHolder>() {
+class FoodAdapter(
+    var foodList: ArrayList<Food>,
+    val activity: Activity
+) : RecyclerView.Adapter<FoodAdapter.FoodViewHolder>() {
 
-    override fun onCreateViewHolder(
-        parent: ViewGroup,
-        viewType: Int
-    ): FoodViewHolder {
+    class FoodViewHolder(val binding: ItemFoodBinding) :
+        RecyclerView.ViewHolder(binding.root)
 
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): FoodViewHolder {
         val binding = ItemFoodBinding.inflate(
             LayoutInflater.from(parent.context),
             parent,
@@ -23,10 +28,11 @@ class FoodAdapter(val foodList: ArrayList<Food>) :
         return FoodViewHolder(binding)
     }
 
-    override fun onBindViewHolder(
-        holder: FoodViewHolder,
-        position: Int
-    ) {
+    override fun getItemCount(): Int {
+        return foodList.size
+    }
+
+    override fun onBindViewHolder(holder: FoodViewHolder, position: Int) {
 
         val food = foodList[position]
 
@@ -36,11 +42,21 @@ class FoodAdapter(val foodList: ArrayList<Food>) :
             txtFoodPrice.text = "Rp${food.price}"
             txtFoodOriginalPrice.text = "Rp${food.originalPrice}"
             txtFoodQuantity.text = "${food.quantity} items available"
+
+            root.setOnClickListener {
+                val intent = Intent(activity, FoodDetailActivity::class.java)
+
+                intent.putExtra("foodId", food.id)
+                intent.putExtra("foodName", food.name)
+                intent.putExtra("foodDescription", food.description)
+                intent.putExtra("foodPrice", food.price)
+                intent.putExtra("foodOriginalPrice", food.originalPrice)
+                intent.putExtra("foodQuantity", food.quantity)
+                intent.putExtra("foodImageUrl", food.imageUrl)
+                intent.putExtra("foodLocation", food.location)
+
+                activity.startActivity(intent)
+            }
         }
     }
-
-    override fun getItemCount() = foodList.size
-
-    class FoodViewHolder(val binding: ItemFoodBinding) :
-        RecyclerView.ViewHolder(binding.root)
 }

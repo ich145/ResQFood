@@ -7,5 +7,6 @@ data class Food(
     val price: Int,
     val originalPrice: Int,
     val quantity: Int,
-    val imageUrl: String
+    val imageUrl: String,
+    val location: String
 )
