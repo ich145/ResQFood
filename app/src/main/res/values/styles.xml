@@ -37,4 +37,10 @@
         <item name="android:textColor">?attr/colorPrimary</item>
     </style>
 
+    <!-- Sisa Stock -->
+    <style name="ResQ.Text.Stock" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/actor_regular</item>
+        <item name="android:textColor">?attr/colorTertiary</item>
+    </style>
+
 </resources>
