@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/ResQ.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/txtOrderFood"
+                style="@style/ResQ.Text.Title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                tools:text="Roti Sobek Cokelat" />
+
+            <TextView
+                android:id="@+id/txtStatus"
+                style="@style/ResQ.Status.Ready"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                tools:text="Siap diambil" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/txtOrderMerchant"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            tools:text="Bakery A" />
+
+        <TextView
+            android:id="@+id/txtOrderDetail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+            tools:text="2 porsi · Ambil 20:30 - 21:00" />
+
+        <TextView
+            android:id="@+id/txtOrderTotal"
+            style="@style/ResQ.Text.Price"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="end"
+            tools:text="Total: Rp20.000" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

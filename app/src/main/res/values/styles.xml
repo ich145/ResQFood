@@ -43,4 +43,16 @@
         <item name="android:textColor">?attr/colorTertiary</item>
     </style>
 
+    <!-- Status pesanan -->
+    <style name="ResQ.Status.Pending" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textColor">?attr/colorTertiary</item>
+    </style>
+
+    <style name="ResQ.Status.Ready" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textColor">?attr/colorPrimary</item>
+    </style>
+
+    <style name="ResQ.Status.Done" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
 </resources>
