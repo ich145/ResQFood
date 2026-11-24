@@ -21,17 +21,19 @@
 
     <!-- Judul layar (Aboreto) -->
     <style name="ResQ.Text.Headline" parent="TextAppearance.Material3.HeadlineMedium">
-        <item name="android:fontFamily">@font/aboreto_regular</item>
+        <item name="fontFamily">@font/aboreto_regular</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
 
     <!-- Judul kartu / nama makanan (Actor) -->
     <style name="ResQ.Text.Title" parent="TextAppearance.Material3.TitleMedium">
-        <item name="android:fontFamily">@font/actor_regular</item>
+        <item name="fontFamily">@font/actor_regular</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
 
     <!-- Harga diskon -->
     <style name="ResQ.Text.Price" parent="TextAppearance.Material3.TitleMedium">
-        <item name="android:fontFamily">@font/actor_regular</item>
+        <item name="fontFamily">@font/actor_regular</item>
         <item name="android:textColor">?attr/colorPrimary</item>
     </style>
 
