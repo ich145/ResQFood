@@ -1,31 +1,52 @@
 <?php
-header("Access-Control-Allow-Origin: *");
-header("Content-Type: application/json; charset=utf-8");
+header('Content-Type: application/json');
 
-try {
-    $c = new mysqli("127.0.0.1", "root", "", "resqfood_db");
-} catch (Exception $e) {
-    $info = array(
-        "result" => "ERROR",
-        "message" => $e->getMessage()
-    );
-    echo json_encode($info);
-    die();
+$conn = new mysqli("localhost", "root", "", "resqfood_db");
+if ($conn->connect_error) {
+    echo json_encode(["result" => "ERROR", "message" => "Koneksi database gagal"]);
+    exit();
 }
 
-$id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+$id = $_GET['id'] ?? '';
+if (empty($id)) {
+    echo json_encode(["result" => "ERROR", "message" => "Parameter id wajib diisi"]);
+    exit();
+}
 
-$sql = "SELECT * FROM foods WHERE id = ?";
-$stmt = $c->prepare($sql);
+$stmt = $conn->prepare("SELECT 
+            f.id, 
+            f.merchant_id, 
+            m.name AS merchant_name, 
+            m.address AS merchant_address,
+            m.distance_km,
+            f.name, 
+            f.description, 
+            f.category,
+            f.original_price, 
+            f.discount_price, 
+            f.stock, 
+            f.pickup_start,
+            f.pickup_end,
+            f.image_url 
+        FROM foods f
+        LEFT JOIN merchants m ON f.merchant_id = m.id
+        WHERE f.id = ?");
 $stmt->bind_param("i", $id);
 $stmt->execute();
-$result = $stmt->get_result();
+$res = $stmt->get_result();
 
-if ($result->num_rows > 0) {
-    $row = $result->fetch_assoc();
-    echo json_encode(array('result' => 'SUCCESS', 'data' => $row));
+if ($row = $res->fetch_assoc()) {
+    echo json_encode([
+        "result" => "SUCCESS",
+        "data"   => $row
+    ]);
 } else {
-    echo json_encode(array('result' => 'ERROR', 'message' => 'Food not found'));
-    die();
+    echo json_encode([
+        "result"  => "ERROR",
+        "message" => "Makanan tidak ditemukan"
+    ]);
 }
+
+$stmt->close();
+$conn->close();
 ?>

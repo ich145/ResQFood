@@ -17,7 +17,6 @@ if (empty($name) || empty($email) || empty($password)) {
     exit();
 }
 
-// Cek apakah email sudah pernah didaftarkan
 $cek = $conn->prepare("SELECT id FROM users WHERE email = ?");
 $cek->bind_param("s", $email);
 $cek->execute();
@@ -29,7 +28,6 @@ if ($cek->get_result()->num_rows > 0) {
 }
 $cek->close();
 
-// Simpan user baru
 $stmt = $conn->prepare("INSERT INTO users (name, email, password, phone) VALUES (?, ?, ?, ?)");
 $stmt->bind_param("ssss", $name, $email, $password, $phone);
 

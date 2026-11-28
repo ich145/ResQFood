@@ -1,31 +1,42 @@
 <?php
-header("Access-Control-Allow-Origin: *");
-header("Content-Type: application/json; charset=utf-8");
+header('Content-Type: application/json');
 
-try {
-    $c = new mysqli("127.0.0.1", "root", "", "resqfood_db");
-} catch (Exception $e) {
-    $info = array(
-        "result" => "ERROR",
-        "message" => $e->getMessage()
-    );
-    echo json_encode($info);
-    die();
+$conn = new mysqli("localhost", "root", "", "resqfood_db");
+if ($conn->connect_error) {
+    echo json_encode(["result" => "ERROR", "message" => "Koneksi database gagal"]);
+    exit();
 }
 
-$sql = "SELECT * FROM foods ORDER BY id DESC";
-$stmt = $c->prepare($sql);
-$stmt->execute();
-$result = $stmt->get_result();
-$array = array();
+$sql = "SELECT 
+            f.id, 
+            f.merchant_id, 
+            m.name AS merchant_name, 
+            m.address AS merchant_address,
+            m.distance_km,
+            f.name, 
+            f.description, 
+            f.category,
+            f.original_price, 
+            f.discount_price, 
+            f.stock, 
+            f.pickup_start,
+            f.pickup_end,
+            f.image_url 
+        FROM foods f
+        LEFT JOIN merchants m ON f.merchant_id = m.id
+        ORDER BY f.id DESC";
 
-if ($result->num_rows > 0) {
-    while ($row = $result->fetch_assoc()) {
-        $array[] = $row;
-    }
-    echo json_encode(array('result' => 'SUCCESS', 'data' => $array));
-} else {
-    echo json_encode(array('result' => 'ERROR', 'message' => 'No data found'));
-    die();
+$res = $conn->query($sql);
+$data = [];
+
+while ($row = $res->fetch_assoc()) {
+    $data[] = $row;
 }
+
+echo json_encode([
+    "result" => "SUCCESS",
+    "data"   => $data
+]);
+
+$conn->close();
 ?>
