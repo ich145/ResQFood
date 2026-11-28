@@ -79,6 +79,20 @@ class FoodDetailActivity : AppCompatActivity() {
                         txtFoodQuantity.text =
                             "${food.quantity} items available"
 
+                        btnReserve.isEnabled = food.quantity > 0
+
+                        btnReserve.setOnClickListener {
+                            val reserveIntent = Intent(this@FoodDetailActivity, ReservationActivity::class.java)
+                            reserveIntent.putExtra("foodId", food.id)
+                            reserveIntent.putExtra("foodName", food.name)
+                            reserveIntent.putExtra("merchantName", food.merchantName)
+                            reserveIntent.putExtra("foodPrice", food.price)
+                            reserveIntent.putExtra("foodStock", food.quantity)
+                            reserveIntent.putExtra("pickupStart", food.pickupStart)
+                            reserveIntent.putExtra("pickupEnd", food.pickupEnd)
+                            startActivity(reserveIntent)
+                        }
+
                         btnShare.setOnClickListener {
 
                             val shareText = """

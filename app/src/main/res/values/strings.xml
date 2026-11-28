@@ -7,10 +7,5 @@
         <item>Makanan berat</item>
         <item>Minuman</item>
     </string-array>
-    <string-array name="pickup_slots">
-        <item>20:00 - 20:30</item>
-        <item>20:30 - 21:00</item>
-        <item>21:00 - 21:30</item>
-    </string-array>
     <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>
