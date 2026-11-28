@@ -39,6 +39,7 @@ class ApiHelper(context: Context) {
         requestQueue.add(request)
     }
 
+
     fun parseFoods(response: JSONObject): ArrayList<Food> {
         val foodList = ArrayList<Food>()
         val data = response.getJSONArray("data")
@@ -50,11 +51,15 @@ class ApiHelper(context: Context) {
                 id = item.getInt("id"),
                 name = item.getString("name"),
                 description = item.getString("description"),
-                price = item.getInt("price"),
+                category = item.getString("category"),
+                price = item.getInt("discount_price"),
                 originalPrice = item.getInt("original_price"),
-                quantity = item.getInt("quantity"),
+                quantity = item.getInt("stock"),
+                pickupStart = item.getString("pickup_start"),
+                pickupEnd = item.getString("pickup_end"),
                 imageUrl = item.getString("image_url"),
-                location = item.getString("location")
+                merchantName = item.getString("merchant_name"),
+                location = item.getString("merchant_address")
             )
 
             foodList.add(food)
@@ -63,6 +68,8 @@ class ApiHelper(context: Context) {
         return foodList
     }
 
+
+
     fun parseFoodDetail(response: JSONObject): Food {
         val item = response.getJSONObject("data")
 
@@ -70,13 +77,18 @@ class ApiHelper(context: Context) {
             id = item.getInt("id"),
             name = item.getString("name"),
             description = item.getString("description"),
-            price = item.getInt("price"),
+            category = item.getString("category"),
+            price = item.getInt("discount_price"),
             originalPrice = item.getInt("original_price"),
-            quantity = item.getInt("quantity"),
+            quantity = item.getInt("stock"),
+            pickupStart = item.getString("pickup_start"),
+            pickupEnd = item.getString("pickup_end"),
             imageUrl = item.getString("image_url"),
-            location = item.getString("location")
+            merchantName = item.getString("merchant_name"),
+            location = item.getString("merchant_address")
         )
     }
+
 
     fun getFoodDetail(
         foodId: Int,

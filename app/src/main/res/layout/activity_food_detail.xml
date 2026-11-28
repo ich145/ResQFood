@@ -47,6 +47,31 @@
             android:text="Delicious chicken rice"
             android:textSize="16sp" />
 
+        <TextView
+            android:id="@+id/txtFoodCategory"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Category"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/txtMerchantName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Merchant Name"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtMerchantAddress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Merchant Address"
+            android:textSize="14sp" />
+
         <!-- Price -->
         <TextView
             android:id="@+id/txtFoodOriginalPrice"
@@ -72,6 +97,14 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:text="5 items available"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/txtPickupTime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Pickup Time"
             android:textSize="16sp" />
 
         <Button

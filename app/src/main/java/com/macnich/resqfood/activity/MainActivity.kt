@@ -50,7 +50,7 @@ class MainActivity : AppCompatActivity() {
 
         // SEMENTARA UNTUK TES: buka tab Pesanan dulu (jangan di-commit)
         if (savedInstanceState == null) {
-            binding.bottomNavigation.selectedItemId = R.id.nav_orders
+            binding.bottomNavigation.selectedItemId = R.id.nav_home
         }
     }
 

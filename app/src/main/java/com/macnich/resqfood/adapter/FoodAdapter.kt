@@ -62,13 +62,6 @@ class FoodAdapter(
                 val intent = Intent(activity, FoodDetailActivity::class.java)
 
                 intent.putExtra("foodId", food.id)
-                intent.putExtra("foodName", food.name)
-                intent.putExtra("foodDescription", food.description)
-                intent.putExtra("foodPrice", food.price)
-                intent.putExtra("foodOriginalPrice", food.originalPrice)
-                intent.putExtra("foodQuantity", food.quantity)
-                intent.putExtra("foodImageUrl", food.imageUrl)
-                intent.putExtra("foodLocation", food.location)
 
                 activity.startActivity(intent)
             }

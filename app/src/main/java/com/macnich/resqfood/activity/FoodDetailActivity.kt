@@ -60,8 +60,18 @@ class FoodDetailActivity : AppCompatActivity() {
 
                         txtFoodName.text = food.name
                         txtFoodDescription.text = food.description
+                        txtFoodCategory.text = food.category
+
+                        txtMerchantName.text = food.merchantName
+                        txtMerchantAddress.text = food.location
+
                         txtFoodPrice.text = formattedPrice
                         txtFoodOriginalPrice.text = formattedOriginalPrice
+
+                        txtFoodQuantity.text = "${food.quantity} items available"
+
+                        txtPickupTime.text =
+                            "Pickup Time: ${food.pickupStart} - ${food.pickupEnd}"
 
                         txtFoodOriginalPrice.paintFlags =
                             txtFoodOriginalPrice.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
