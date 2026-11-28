@@ -1,5 +1,6 @@
 package com.macnich.resqfood.fragment
 
+
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -9,6 +10,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.macnich.resqfood.R
 import com.macnich.resqfood.adapter.FoodAdapter
+import android.widget.Toast
+import com.macnich.resqfood.helper.ApiHelper
 import com.macnich.resqfood.model.Food
 
 // TODO: Rename parameter arguments, choose names that match
@@ -40,46 +43,47 @@ class HomeFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val recyclerFood = view.findViewById<RecyclerView>(R.id.recyclerFood)
-        val foodList = arrayListOf(
-            Food(
-                1,
-                "Chicken Rice",
-                "Delicious chicken rice",
-                15000,
-                25000,
-                5,
-                "",
-                "Jl. 1Raya Kalirungkut, Surabaya"
-            ),
 
-            Food(
-                2,
-                "Beef Burger",
-                "Juicy beef burger",
-                18000,
-                30000,
-                3,
-                "",
-                "Jl. 2Raya Kalirungkut, Surabaya"
-            ),
-
-            Food(
-                3,
-                "Fried Rice",
-                "Special fried rice",
-                12000,
-                20000,
-                4,
-                "",
-                "Jl. 3Raya Kalirungkut, Surabaya"
-            )
-        )
+        val foodList = arrayListOf<Food>()
 
         val foodAdapter = FoodAdapter(foodList, requireActivity())
 
         recyclerFood.layoutManager = LinearLayoutManager(requireContext())
-
         recyclerFood.adapter = foodAdapter
+
+        val apiHelper = ApiHelper(requireContext())
+
+        apiHelper.getFoods(
+            { response ->
+
+                if (response.getString("result") == "SUCCESS") {
+
+                    val foods = apiHelper.parseFoods(response)
+
+                    foodList.clear()
+                    foodList.addAll(foods)
+
+                    foodAdapter.notifyDataSetChanged()
+
+                } else {
+                    Toast.makeText(
+                        requireContext(),
+                        "Gagal mengambil data makanan",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+
+            },
+            { error ->
+
+                Toast.makeText(
+                    requireContext(),
+                    "Error: $error",
+                    Toast.LENGTH_LONG
+                ).show()
+
+            }
+        )
     }
 
     companion object {

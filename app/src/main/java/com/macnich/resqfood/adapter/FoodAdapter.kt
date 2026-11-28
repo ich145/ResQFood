@@ -1,5 +1,6 @@
 
 package com.macnich.resqfood.adapter
+import com.squareup.picasso.Picasso
 
 import android.app.Activity
 import android.content.Intent
@@ -38,11 +39,23 @@ class FoodAdapter(
         val food = foodList[position]
 
         with(holder.binding) {
+
+            if (food.imageUrl.isNotEmpty()) {
+                Picasso.get()
+                    .load(food.imageUrl)
+                    .into(imgFood)
+            } else {
+                imgFood.setImageDrawable(null)
+            }
+
             txtFoodName.text = food.name
             txtFoodDescription.text = food.description
             txtFoodPrice.text = "Rp${food.price}"
             txtFoodOriginalPrice.text = "Rp${food.originalPrice}"
-            txtFoodOriginalPrice.paintFlags = txtFoodOriginalPrice.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
+
+            txtFoodOriginalPrice.paintFlags =
+                txtFoodOriginalPrice.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
+
             txtFoodQuantity.text = "${food.quantity} items available"
 
             root.setOnClickListener {
