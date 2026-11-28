@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.macnich.resqfood.activity.FoodDetailActivity
 import com.macnich.resqfood.databinding.ItemFoodBinding
 import com.macnich.resqfood.model.Food
+import android.graphics.Paint
 
 class FoodAdapter(
     var foodList: ArrayList<Food>,
@@ -41,6 +42,7 @@ class FoodAdapter(
             txtFoodDescription.text = food.description
             txtFoodPrice.text = "Rp${food.price}"
             txtFoodOriginalPrice.text = "Rp${food.originalPrice}"
+            txtFoodOriginalPrice.paintFlags = txtFoodOriginalPrice.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
             txtFoodQuantity.text = "${food.quantity} items available"
 
             root.setOnClickListener {
