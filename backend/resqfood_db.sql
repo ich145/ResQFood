@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Nov 28, 2026 at 06:37 AM
+-- Generation Time: Nov 28, 2026 at 08:09 AM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.33
 
@@ -116,6 +116,28 @@ CREATE TABLE `reservations` (
 INSERT INTO `reservations` (`id`, `merchant_id`, `customer_name`, `reservation_date`, `reservation_time`, `guest_count`, `status`, `created_at`) VALUES
 (1, 1, 'Siti', '2026-12-01', '18:30:00', 4, 'pending', '2026-11-28 06:27:44');
 
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `users`
+--
+
+CREATE TABLE `users` (
+  `id` int NOT NULL,
+  `name` varchar(100) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `phone` varchar(20) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `users`
+--
+
+INSERT INTO `users` (`id`, `name`, `email`, `password`, `phone`, `created_at`) VALUES
+(1, 'Budi Santoso', 'budi@example.com', '123456', '081234567890', '2026-11-28 07:59:26');
+
 --
 -- Indexes for dumped tables
 --
@@ -148,6 +170,13 @@ ALTER TABLE `reservations`
   ADD KEY `merchant_id` (`merchant_id`);
 
 --
+-- Indexes for table `users`
+--
+ALTER TABLE `users`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `email` (`email`);
+
+--
 -- AUTO_INCREMENT for dumped tables
 --
 
@@ -173,6 +202,12 @@ ALTER TABLE `orders`
 -- AUTO_INCREMENT for table `reservations`
 --
 ALTER TABLE `reservations`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `users`
+--
+ALTER TABLE `users`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
