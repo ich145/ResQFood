@@ -13,6 +13,17 @@
         android:layout_height="wrap_content"
         android:text="Pesanan" />
 
+    <TextView
+        android:id="@+id/txtEmptyOrders"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="Belum ada pesanan"
+        android:textSize="16sp"
+        android:textColor="@android:color/darker_gray"
+        android:visibility="gone" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recViewOrders"
         android:layout_width="match_parent"

@@ -13,53 +13,6 @@
         android:layout_height="wrap_content"
         android:text="Jelajahi" />
 
-    <!-- Search -->
-
-    <!-- Filter baris 1: kategori + checkbox -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <Spinner
-            android:id="@+id/spinCategory"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:entries="@array/food_categories" />
-
-        <CheckBox
-            android:id="@+id/cbAvailable"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Tersedia saja" />
-    </LinearLayout>
-
-    <!-- Filter baris 2: urutkan -->
-    <RadioGroup
-        android:id="@+id/rgSort"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
-
-        <RadioButton
-            android:id="@+id/rbPrice"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:checked="true"
-            android:text="Termurah" />
-
-        <RadioButton
-            android:id="@+id/rbDistance"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:text="Terdekat" />
-    </RadioGroup>
-
-    <!-- Daftar -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recViewFoods"
         android:layout_width="match_parent"

@@ -6,6 +6,10 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.macnich.resqfood.R
+import android.content.Intent
+import android.widget.Button
+import com.macnich.resqfood.activity.LoginActivity
+import android.widget.TextView
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
 private const val ARG_PARAM1 = "param1"
@@ -26,6 +30,33 @@ class ProfileFragment : Fragment() {
         arguments?.let {
             param1 = it.getString(ARG_PARAM1)
             param2 = it.getString(ARG_PARAM2)
+        }
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        val txtUserName = view.findViewById<TextView>(R.id.txtUserName)
+        val txtUserEmail = view.findViewById<TextView>(R.id.txtUserEmail)
+
+        val sharedPreferences = requireActivity()
+            .getSharedPreferences("ResQFoodSession", android.content.Context.MODE_PRIVATE)
+
+        txtUserName.text = sharedPreferences.getString("user_name", "-")
+        txtUserEmail.text = sharedPreferences.getString("user_email", "-")
+
+        val btnLogout = view.findViewById<Button>(R.id.btnLogout)
+
+        btnLogout.setOnClickListener {
+            val sharedPreferences = requireActivity()
+                .getSharedPreferences("ResQFoodSession", android.content.Context.MODE_PRIVATE)
+
+            sharedPreferences.edit().clear().apply()
+
+            val intent = Intent(requireContext(), LoginActivity::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+
+            startActivity(intent)
         }
     }
 

@@ -17,11 +17,13 @@ import com.macnich.resqfood.adapter.OrderAdapter
 import com.macnich.resqfood.helper.ApiHelper
 import com.macnich.resqfood.model.Order
 import org.json.JSONObject
+import android.widget.TextView
 
 class OrdersFragment : Fragment() {
 
     private val orderList = ArrayList<Order>()
     private lateinit var orderAdapter: OrderAdapter
+    private lateinit var txtEmptyOrders: TextView
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -32,18 +34,25 @@ class OrdersFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val rvOrders = view.findViewById<RecyclerView>(R.id.recViewOrders)
-
+        txtEmptyOrders = view.findViewById(R.id.txtEmptyOrders)
         orderAdapter = OrderAdapter(orderList)
         rvOrders.layoutManager = LinearLayoutManager(requireContext())
         rvOrders.adapter = orderAdapter
 
+    }
+    override fun onResume() {
+        super.onResume()
         loadOrders()
     }
 
     private fun loadOrders() {
+        val sharedPreferences = requireActivity()
+            .getSharedPreferences("ResQFoodSession", android.content.Context.MODE_PRIVATE)
+
+        val userId = sharedPreferences.getInt("user_id", -1)
+
         val q = Volley.newRequestQueue(requireContext())
-        // Sementara user_id=1 (Budi). Ganti dengan user yang login kalau fitur login sudah ada.
-        val url = ApiHelper.BASE_URL + "get_orders.php?user_id=1"
+        val url = ApiHelper.BASE_URL + "get_orders.php?user_id=$userId"
 
         val stringRequest = StringRequest(Request.Method.GET, url,
             Response.Listener {
@@ -69,7 +78,9 @@ class OrdersFragment : Fragment() {
                     }
                     orderAdapter.notifyDataSetChanged()
                     if (orderList.isEmpty()) {
-                        Toast.makeText(requireContext(), "Belum ada pesanan", Toast.LENGTH_SHORT).show()
+                        txtEmptyOrders.visibility = View.VISIBLE
+                    } else {
+                        txtEmptyOrders.visibility = View.GONE
                     }
                 } else {
                     Toast.makeText(requireContext(), json.getString("message"), Toast.LENGTH_SHORT).show()

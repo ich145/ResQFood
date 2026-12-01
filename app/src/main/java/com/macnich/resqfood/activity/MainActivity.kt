@@ -47,8 +47,6 @@ class MainActivity : AppCompatActivity() {
                 else -> false
             }
         }
-
-        // SEMENTARA UNTUK TES: buka tab Pesanan dulu (jangan di-commit)
         if (savedInstanceState == null) {
             binding.bottomNavigation.selectedItemId = R.id.nav_home
         }

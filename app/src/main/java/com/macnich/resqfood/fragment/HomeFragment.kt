@@ -57,7 +57,7 @@ class HomeFragment : Fragment() {
                     Log.d("ResQFood", "Jumlah makanan dari API: ${foods.size}")
 
                     foodList.clear()
-                    foodList.addAll(foods)
+                    foodList.addAll(foods.take(4))
 
                     foodAdapter.notifyDataSetChanged()
 

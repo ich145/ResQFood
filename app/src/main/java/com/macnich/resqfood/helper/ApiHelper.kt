@@ -15,6 +15,9 @@ class ApiHelper(context: Context) {
         const val BASE_URL = "http://10.0.2.2/resqfood-api/"
         const val GET_FOODS = BASE_URL + "get_foods.php"
         const val GET_FOOD_DETAIL = BASE_URL + "get_food_detail.php"
+        const val REGISTER = BASE_URL + "register.php"
+
+        const val LOGIN = BASE_URL + "login.php"
     }
 
     private val requestQueue: RequestQueue =
@@ -108,6 +111,69 @@ class ApiHelper(context: Context) {
                 onError(error.message ?: "Terjadi kesalahan")
             }
         )
+
+        requestQueue.add(request)
+    }
+
+    fun register(
+        name: String,
+        email: String,
+        password: String,
+        phone: String,
+        onSuccess: (JSONObject) -> Unit,
+        onError: (String) -> Unit
+    ) {
+        val request = object : StringRequest(
+            Request.Method.POST,
+            REGISTER,
+            { response ->
+                val jsonResponse = JSONObject(response)
+                onSuccess(jsonResponse)
+            },
+            { error ->
+                onError(error.message ?: "Terjadi kesalahan")
+            }
+        ) {
+            override fun getParams(): MutableMap<String, String> {
+                val params = HashMap<String, String>()
+
+                params["name"] = name
+                params["email"] = email
+                params["password"] = password
+                params["phone"] = phone
+
+                return params
+            }
+        }
+
+        requestQueue.add(request)
+    }
+    fun login(
+        email: String,
+        password: String,
+        onSuccess: (JSONObject) -> Unit,
+        onError: (String) -> Unit
+    ) {
+        val request = object : StringRequest(
+            Request.Method.POST,
+            LOGIN,
+            { response ->
+                val jsonResponse = JSONObject(response)
+                onSuccess(jsonResponse)
+            },
+            { error ->
+                onError(error.message ?: "Terjadi kesalahan")
+            }
+        ) {
+            override fun getParams(): MutableMap<String, String> {
+                val params = HashMap<String, String>()
+
+                params["email"] = email
+                params["password"] = password
+
+                return params
+            }
+        }
 
         requestQueue.add(request)
     }

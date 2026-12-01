@@ -127,6 +127,8 @@ class ReservationActivity : AppCompatActivity() {
     private fun submitOrder() {
         val quantity = getQuantity()
         val pickupTime = binding.spinPickupTime.selectedItem.toString()
+        val sharedPreferences = getSharedPreferences("ResQFoodSession", MODE_PRIVATE)
+        val userId = sharedPreferences.getInt("user_id", -1)
 
         binding.btnConfirm.isEnabled = false  // cegah klik ganda
 
@@ -154,7 +156,7 @@ class ReservationActivity : AppCompatActivity() {
                     "food_id" to foodId.toString(),
                     "quantity" to quantity.toString(),
                     "pickup_time" to pickupTime,
-                    "user_id" to "1"   // sementara: Budi. Ganti dengan user login jika ada
+                    "user_id" to userId.toString()
                 )
             }
         }
