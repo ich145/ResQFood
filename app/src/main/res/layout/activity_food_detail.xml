@@ -10,15 +10,6 @@
         android:padding="20dp">
 
         <!-- Back Button -->
-        <ImageButton
-            android:id="@+id/btnBack"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Back"
-            android:padding="12dp"
-            android:scaleType="center"
-            android:src="@drawable/outline_arrow_back_24" />
 
         <!-- Food Image -->
         <ImageView

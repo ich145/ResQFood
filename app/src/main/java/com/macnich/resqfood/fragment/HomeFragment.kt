@@ -2,6 +2,7 @@ package com.macnich.resqfood.fragment
 
 
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
@@ -23,7 +24,8 @@ import com.macnich.resqfood.model.Food
  * create an instance of this fragment.
  */
 class HomeFragment : Fragment() {
-    // TODO: Rename and change types of parameters
+    private lateinit var foodList: ArrayList<Food>
+    private lateinit var foodAdapter: FoodAdapter
     private var param1: String? = null
     private var param2: String? = null
 
@@ -40,31 +42,26 @@ class HomeFragment : Fragment() {
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_home, container, false)
     }
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        val recyclerFood = view.findViewById<RecyclerView>(R.id.recyclerFood)
-
-        val foodList = arrayListOf<Food>()
-
-        val foodAdapter = FoodAdapter(foodList, requireActivity())
-
-        recyclerFood.layoutManager = LinearLayoutManager(requireContext())
-        recyclerFood.adapter = foodAdapter
-
+    override fun onResume() {
+        super.onResume()
+        loadFoods()
+    }
+    private fun loadFoods() {
         val apiHelper = ApiHelper(requireContext())
 
         apiHelper.getFoods(
             { response ->
-
                 if (response.getString("result") == "SUCCESS") {
-
                     val foods = apiHelper.parseFoods(response)
+
+                    Log.d("ResQFood", "Jumlah makanan dari API: ${foods.size}")
 
                     foodList.clear()
                     foodList.addAll(foods)
 
                     foodAdapter.notifyDataSetChanged()
 
+                    Log.d("ResQFood", "Jumlah item adapter: ${foodAdapter.itemCount}")
                 } else {
                     Toast.makeText(
                         requireContext(),
@@ -72,18 +69,26 @@ class HomeFragment : Fragment() {
                         Toast.LENGTH_SHORT
                     ).show()
                 }
-
             },
             { error ->
-
                 Toast.makeText(
                     requireContext(),
                     "Error: $error",
                     Toast.LENGTH_LONG
                 ).show()
-
             }
         )
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        val recyclerFood = view.findViewById<RecyclerView>(R.id.recyclerFood)
+
+        foodList = arrayListOf()
+        foodAdapter = FoodAdapter(foodList, requireActivity())
+
+        recyclerFood.layoutManager = LinearLayoutManager(requireContext())
+        recyclerFood.adapter = foodAdapter
+        recyclerFood.isNestedScrollingEnabled = false
     }
 
     companion object {

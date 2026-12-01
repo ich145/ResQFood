@@ -14,23 +14,6 @@
         android:text="Jelajahi" />
 
     <!-- Search -->
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/layoutSearch"
-        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:hint="Cari makanan atau toko"
-        app:endIconMode="clear_text"
-        xmlns:app="http://schemas.android.com/apk/res-auto">
-
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/inputSearch"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:inputType="text"
-            android:maxLines="1" />
-    </com.google.android.material.textfield.TextInputLayout>
 
     <!-- Filter baris 1: kategori + checkbox -->
     <LinearLayout

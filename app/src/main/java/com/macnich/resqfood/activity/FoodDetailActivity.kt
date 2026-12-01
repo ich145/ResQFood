@@ -16,6 +16,7 @@ import java.util.Locale
 class FoodDetailActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityFoodDetailBinding
+    private var foodId = -1
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -23,24 +24,25 @@ class FoodDetailActivity : AppCompatActivity() {
         binding = ActivityFoodDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.btnBack.setOnClickListener {
-            finish()
-        }
 
-        val foodId = intent.getIntExtra("foodId", -1)
+        foodId = intent.getIntExtra("foodId", -1)
 
         if (foodId == -1) {
             Toast.makeText(this, "ID makanan tidak ditemukan", Toast.LENGTH_SHORT).show()
             finish()
             return
         }
-
+    }
+    override fun onResume() {
+        super.onResume()
+        loadFoodDetail()
+    }
+    private fun loadFoodDetail() {
         val apiHelper = ApiHelper(this)
 
         apiHelper.getFoodDetail(
             foodId,
             { response ->
-
                 if (response.getString("result") == "SUCCESS") {
 
                     val food = apiHelper.parseFoodDetail(response)
@@ -49,7 +51,6 @@ class FoodDetailActivity : AppCompatActivity() {
                     val formattedOriginalPrice = formatRupiah(food.originalPrice)
 
                     binding.apply {
-
                         if (food.imageUrl.isNotEmpty()) {
                             Picasso.get()
                                 .load(food.imageUrl)
@@ -61,28 +62,24 @@ class FoodDetailActivity : AppCompatActivity() {
                         txtFoodName.text = food.name
                         txtFoodDescription.text = food.description
                         txtFoodCategory.text = food.category
-
                         txtMerchantName.text = food.merchantName
                         txtMerchantAddress.text = food.location
-
                         txtFoodPrice.text = formattedPrice
                         txtFoodOriginalPrice.text = formattedOriginalPrice
-
                         txtFoodQuantity.text = "${food.quantity} items available"
-
                         txtPickupTime.text =
                             "Pickup Time: ${food.pickupStart} - ${food.pickupEnd}"
 
                         txtFoodOriginalPrice.paintFlags =
                             txtFoodOriginalPrice.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
 
-                        txtFoodQuantity.text =
-                            "${food.quantity} items available"
-
                         btnReserve.isEnabled = food.quantity > 0
 
                         btnReserve.setOnClickListener {
-                            val reserveIntent = Intent(this@FoodDetailActivity, ReservationActivity::class.java)
+                            val reserveIntent = Intent(
+                                this@FoodDetailActivity,
+                                ReservationActivity::class.java
+                            )
                             reserveIntent.putExtra("foodId", food.id)
                             reserveIntent.putExtra("foodName", food.name)
                             reserveIntent.putExtra("merchantName", food.merchantName)
@@ -94,14 +91,13 @@ class FoodDetailActivity : AppCompatActivity() {
                         }
 
                         btnShare.setOnClickListener {
-
                             val shareText = """
-                                Check out this food on ResQFood!
+                            Check out this food on ResQFood!
 
-                                ${food.name}
-                                ${food.description}
-                                Price: $formattedPrice
-                            """.trimIndent()
+                            ${food.name}
+                            ${food.description}
+                            Price: $formattedPrice
+                        """.trimIndent()
 
                             val shareIntent = Intent(Intent.ACTION_SEND).apply {
                                 type = "text/plain"
@@ -114,7 +110,6 @@ class FoodDetailActivity : AppCompatActivity() {
                         }
 
                         btnLocation.setOnClickListener {
-
                             if (food.location.isNotEmpty()) {
                                 val mapUri = Uri.parse(
                                     "geo:0,0?q=${Uri.encode(food.location)}"
@@ -129,7 +124,6 @@ class FoodDetailActivity : AppCompatActivity() {
                             }
                         }
                     }
-
                 } else {
                     Toast.makeText(
                         this,
