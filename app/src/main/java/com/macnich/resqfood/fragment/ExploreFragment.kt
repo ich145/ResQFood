@@ -12,6 +12,8 @@ import com.macnich.resqfood.R
 import com.macnich.resqfood.adapter.FoodAdapter
 import com.macnich.resqfood.helper.ApiHelper
 import com.macnich.resqfood.model.Food
+import android.widget.RadioGroup
+import android.widget.CheckBox
 
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -29,6 +31,9 @@ class ExploreFragment : Fragment() {
     private var param2: String? = null
     private lateinit var foodList: ArrayList<Food>
     private lateinit var foodAdapter: FoodAdapter
+    private var selectedCategory = "Semua"
+    private var stokTersediaOnly = false
+    private var allFoods = ArrayList<Food>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -60,6 +65,45 @@ class ExploreFragment : Fragment() {
         recyclerFood.layoutManager = LinearLayoutManager(requireContext())
         recyclerFood.adapter = foodAdapter
 
+        val radioGroup = view.findViewById<RadioGroup>(R.id.radioGroupCategory)
+        val cbCekStok = view.findViewById<CheckBox>(R.id.cbCekStok)
+
+        radioGroup.setOnCheckedChangeListener { _, checkedId ->
+
+            selectedCategory = when (checkedId) {
+                R.id.rdoAll -> "Semua"
+                R.id.rdoFood -> "Makanan"
+                R.id.rdoDrink -> "Minuman"
+                else -> "Semua"
+            }
+
+            filterFoods()
+        }
+
+        cbCekStok.setOnCheckedChangeListener { _, isChecked ->
+            stokTersediaOnly = isChecked
+            filterFoods()
+        }
+    }
+    private fun filterFoods() {
+        val filteredFoods = allFoods.filter { food ->
+
+            val categoryMatch = when (selectedCategory) {
+                "Makanan" -> food.category == "Makanan"
+
+                "Minuman" -> food.category == "Minuman"
+
+                else -> true
+            }
+
+            val stokMatch = !stokTersediaOnly || food.quantity > 0
+
+            categoryMatch && stokMatch
+        }
+
+        foodList.clear()
+        foodList.addAll(filteredFoods)
+        foodAdapter.notifyDataSetChanged()
     }
     private fun loadFoods() {
         val apiHelper = ApiHelper(requireContext())
@@ -69,9 +113,10 @@ class ExploreFragment : Fragment() {
                 if (response.getString("result") == "SUCCESS") {
                     val foods = apiHelper.parseFoods(response)
 
-                    foodList.clear()
-                    foodList.addAll(foods)
-                    foodAdapter.notifyDataSetChanged()
+                    allFoods.clear()
+                    allFoods.addAll(foods)
+
+                    filterFoods()
                 } else {
                     Toast.makeText(
                         requireContext(),
