@@ -11,7 +11,6 @@ import com.android.volley.Response
 import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
 import com.macnich.resqfood.databinding.ActivityReservationBinding
-import com.macnich.resqfood.helper.ApiHelper
 import org.json.JSONObject
 import java.text.NumberFormat
 import java.util.Locale
@@ -133,7 +132,7 @@ class ReservationActivity : AppCompatActivity() {
         binding.btnConfirm.isEnabled = false  // cegah klik ganda
 
         val q = Volley.newRequestQueue(this)
-        val url = ApiHelper.BASE_URL + "create_order.php"
+        val url = "http://10.0.2.2/resqfood-api/create_order.php"
 
         val stringRequest = object : StringRequest(Request.Method.POST, url,
             Response.Listener { response ->

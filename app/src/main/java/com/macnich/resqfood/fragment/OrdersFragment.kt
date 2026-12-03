@@ -14,7 +14,6 @@ import com.android.volley.toolbox.StringRequest
 import com.android.volley.toolbox.Volley
 import com.macnich.resqfood.R
 import com.macnich.resqfood.adapter.OrderAdapter
-import com.macnich.resqfood.helper.ApiHelper
 import com.macnich.resqfood.model.Order
 import org.json.JSONObject
 import android.widget.TextView
@@ -52,8 +51,7 @@ class OrdersFragment : Fragment() {
         val userId = sharedPreferences.getInt("user_id", -1)
 
         val q = Volley.newRequestQueue(requireContext())
-        val url = ApiHelper.BASE_URL + "get_orders.php?user_id=$userId"
-
+        val url = "http://10.0.2.2/resqfood-api/get_orders.php?user_id=$userId"
         val stringRequest = StringRequest(Request.Method.GET, url,
             Response.Listener {
                 if (!isAdded) return@Listener

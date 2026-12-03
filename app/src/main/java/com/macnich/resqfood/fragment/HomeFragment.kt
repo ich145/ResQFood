@@ -12,8 +12,11 @@ import androidx.recyclerview.widget.RecyclerView
 import com.macnich.resqfood.R
 import com.macnich.resqfood.adapter.FoodAdapter
 import android.widget.Toast
-import com.macnich.resqfood.helper.ApiHelper
+import com.android.volley.toolbox.StringRequest
+import com.android.volley.toolbox.Volley
+import com.android.volley.Request
 import com.macnich.resqfood.model.Food
+import org.json.JSONObject
 
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -26,8 +29,6 @@ import com.macnich.resqfood.model.Food
 class HomeFragment : Fragment() {
     private lateinit var foodList: ArrayList<Food>
     private lateinit var foodAdapter: FoodAdapter
-    private var param1: String? = null
-    private var param2: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,37 +48,75 @@ class HomeFragment : Fragment() {
         loadFoods()
     }
     private fun loadFoods() {
-        val apiHelper = ApiHelper(requireContext())
+        val url = "http://10.0.2.2/resqfood-api/get_foods.php"
+        val queue = Volley.newRequestQueue(requireContext())
 
-        apiHelper.getFoods(
+        val stringRequest = StringRequest(
+            Request.Method.GET,
+            url,
             { response ->
-                if (response.getString("result") == "SUCCESS") {
-                    val foods = apiHelper.parseFoods(response)
+                try {
+                    val jsonObject = JSONObject(response)
 
-                    Log.d("ResQFood", "Jumlah makanan dari API: ${foods.size}")
+                    if (jsonObject.getString("result") == "SUCCESS") {
+                        val data = jsonObject.getJSONArray("data")
+                        val foods = ArrayList<Food>()
 
-                    foodList.clear()
-                    foodList.addAll(foods.take(4))
+                        for (i in 0 until data.length()) {
+                            val item = data.getJSONObject(i)
 
-                    foodAdapter.notifyDataSetChanged()
+                            val food = Food(
+                                id = item.getInt("id"),
+                                name = item.getString("name"),
+                                description = item.getString("description"),
+                                category = item.getString("category"),
+                                price = item.getInt("discount_price"),
+                                originalPrice = item.getInt("original_price"),
+                                quantity = item.getInt("stock"),
+                                pickupStart = item.getString("pickup_start"),
+                                pickupEnd = item.getString("pickup_end"),
+                                imageUrl = item.getString("image_url"),
+                                merchantName = item.getString("merchant_name"),
+                                location = item.getString("merchant_address")
+                            )
 
-                    Log.d("ResQFood", "Jumlah item adapter: ${foodAdapter.itemCount}")
-                } else {
+                            foods.add(food)
+                        }
+
+                        Log.d("ResQFood", "Jumlah makanan dari API: ${foods.size}")
+
+                        foodList.clear()
+                        foodList.addAll(foods.take(4))
+                        foodAdapter.notifyDataSetChanged()
+
+                        Log.d("ResQFood", "Jumlah item adapter: ${foodAdapter.itemCount}")
+
+                    } else {
+                        Toast.makeText(
+                            requireContext(),
+                            "Gagal mengambil data makanan",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+
+                } catch (e: Exception) {
                     Toast.makeText(
                         requireContext(),
-                        "Gagal mengambil data makanan",
-                        Toast.LENGTH_SHORT
+                        "Gagal membaca data: ${e.message}",
+                        Toast.LENGTH_LONG
                     ).show()
                 }
             },
             { error ->
                 Toast.makeText(
                     requireContext(),
-                    "Error: $error",
+                    "Error: ${error.message}",
                     Toast.LENGTH_LONG
                 ).show()
             }
         )
+
+        queue.add(stringRequest)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {

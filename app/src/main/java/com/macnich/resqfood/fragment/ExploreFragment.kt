@@ -10,15 +10,16 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.macnich.resqfood.R
 import com.macnich.resqfood.adapter.FoodAdapter
-import com.macnich.resqfood.helper.ApiHelper
+import com.android.volley.Request
+import com.android.volley.toolbox.StringRequest
+import com.android.volley.toolbox.Volley
+import org.json.JSONObject
 import com.macnich.resqfood.model.Food
 import android.widget.RadioGroup
 import android.widget.CheckBox
 
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
 
 /**
  * A simple [Fragment] subclass.
@@ -27,8 +28,6 @@ private const val ARG_PARAM2 = "param2"
  */
 class ExploreFragment : Fragment() {
     // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
     private lateinit var foodList: ArrayList<Food>
     private lateinit var foodAdapter: FoodAdapter
     private var selectedCategory = "Semua"
@@ -38,8 +37,6 @@ class ExploreFragment : Fragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
         }
     }
 
@@ -105,35 +102,76 @@ class ExploreFragment : Fragment() {
         foodList.addAll(filteredFoods)
         foodAdapter.notifyDataSetChanged()
     }
+
     private fun loadFoods() {
-        val apiHelper = ApiHelper(requireContext())
+        val url = "http://10.0.2.2/resqfood-api/get_foods.php"
+        val queue = Volley.newRequestQueue(requireContext())
 
-        apiHelper.getFoods(
+        val stringRequest = StringRequest(
+            Request.Method.GET,
+            url,
             { response ->
-                if (response.getString("result") == "SUCCESS") {
-                    val foods = apiHelper.parseFoods(response)
+                try {
+                    val jsonObject = JSONObject(response)
 
-                    allFoods.clear()
-                    allFoods.addAll(foods)
+                    if (jsonObject.getString("result") == "SUCCESS") {
+                        val data = jsonObject.getJSONArray("data")
+                        val foods = ArrayList<Food>()
 
-                    filterFoods()
-                } else {
+                        for (i in 0 until data.length()) {
+                            val item = data.getJSONObject(i)
+
+                            val food = Food(
+                                id = item.getInt("id"),
+                                name = item.getString("name"),
+                                description = item.getString("description"),
+                                category = item.getString("category"),
+                                price = item.getInt("discount_price"),
+                                originalPrice = item.getInt("original_price"),
+                                quantity = item.getInt("stock"),
+                                pickupStart = item.getString("pickup_start"),
+                                pickupEnd = item.getString("pickup_end"),
+                                imageUrl = item.getString("image_url"),
+                                merchantName = item.getString("merchant_name"),
+                                location = item.getString("merchant_address")
+                            )
+
+                            foods.add(food)
+                        }
+
+                        allFoods.clear()
+                        allFoods.addAll(foods)
+
+                        filterFoods()
+
+                    } else {
+                        Toast.makeText(
+                            requireContext(),
+                            "Gagal mengambil data makanan",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+
+                } catch (e: Exception) {
                     Toast.makeText(
                         requireContext(),
-                        "Gagal mengambil data makanan",
-                        Toast.LENGTH_SHORT
+                        "Gagal membaca data: ${e.message}",
+                        Toast.LENGTH_LONG
                     ).show()
                 }
             },
             { error ->
                 Toast.makeText(
                     requireContext(),
-                    "Error: $error",
+                    "Error: ${error.message}",
                     Toast.LENGTH_LONG
                 ).show()
             }
         )
+
+        queue.add(stringRequest)
     }
+
 
     companion object {
         /**
@@ -149,8 +187,6 @@ class ExploreFragment : Fragment() {
         fun newInstance(param1: String, param2: String) =
             ExploreFragment().apply {
                 arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
                 }
             }
     }
