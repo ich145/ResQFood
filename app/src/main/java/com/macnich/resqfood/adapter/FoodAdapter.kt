@@ -1,4 +1,3 @@
-
 package com.macnich.resqfood.adapter
 import com.squareup.picasso.Picasso
 
